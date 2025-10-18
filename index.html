@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Image Grid Viewer</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 10px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 10px;
+    }
+    .grid img {
+      width: 100%;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .grid img:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <div id="container" class="grid"></div>
+
+  <script>
+    let dscc = window.dscc;
+
+    function drawViz(data) {
+      const container = document.getElementById("container");
+      container.innerHTML = "";
+
+      const rows = data.tables.DEFAULT || [];
+      rows.forEach(row => {
+        const imgUrl = row["image_url"]?.[0];
+        if (imgUrl) {
+          const img = document.createElement("img");
+          img.src = imgUrl;
+          img.alt = "Image";
+          img.onclick = () => window.open(imgUrl, "_blank", "noopener,noreferrer");
+          container.appendChild(img);
+        }
+      });
+    }
+
+    dscc.subscribeToData(drawViz, {transform: dscc.objectTransform});
+  </script>
+</body>
+</html>
